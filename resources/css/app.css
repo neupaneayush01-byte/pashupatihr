@@ -1,0 +1,268 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+    /* Pashupati HR Brand Palette (Extracted from PHR_logo.jpg & original CSS) */
+    --phr-primary: #0B5F16;
+    --phr-primary-dark: #064E2C;
+    --phr-primary-light: #15803D;
+    --phr-primary-soft: #ECFDF5;
+
+    --phr-secondary: #0D47A1;
+    --phr-secondary-dark: #0A367D;
+    --phr-secondary-soft: #EFF6FF;
+
+    --phr-accent: #FF7A2F;
+    --phr-accent-hover: #EA580C;
+    --phr-accent-soft: #FFF7ED;
+
+    --phr-emerald: #22C55E;
+    --phr-cyan: #38BDF8;
+
+    /* Surfaces & Backgrounds */
+    --phr-bg: #F6F9F7;
+    --phr-bg-alt: #EDF3EF;
+    --phr-surface: #FFFFFF;
+    --phr-surface-elevated: #FFFFFF;
+
+    /* Typography & Contrast-Safe Text */
+    --phr-text: #0F172A;
+    --phr-text-secondary: #334155;
+    --phr-text-muted: #475569;
+
+    /* Borders & Dividers */
+    --phr-border: #E2E8F0;
+    --phr-border-strong: #CBD5E1;
+
+    /* Typography Scale */
+    --phr-font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --phr-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+    /* Spacing & Sizing */
+    --phr-container-max: 80rem;
+    --phr-space-section: 5.5rem;
+
+    /* Shadows */
+    --phr-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --phr-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --phr-shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.14);
+
+    /* Radii */
+    --phr-radius-sm: 0.5rem;
+    --phr-radius-md: 0.875rem;
+    --phr-radius-lg: 1.25rem;
+    --phr-radius-xl: 1.75rem;
+}
+
+[data-theme="dark"] {
+    --phr-bg: #020617;
+    --phr-bg-alt: #0B1220;
+    --phr-surface: #0F172A;
+    --phr-surface-elevated: #1E293B;
+
+    --phr-text: #F1F5F9;
+    --phr-text-secondary: #CBD5E1;
+    --phr-text-muted: #94A3B8;
+
+    --phr-border: #1E293B;
+    --phr-border-strong: #334155;
+
+    --phr-primary-soft: rgba(34, 197, 94, 0.14);
+    --phr-secondary-soft: rgba(56, 189, 248, 0.12);
+    --phr-accent-soft: rgba(255, 122, 47, 0.14);
+
+    --phr-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --phr-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --phr-shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+@theme {
+    --font-sans: var(--phr-font-sans);
+    --color-brand-primary: var(--phr-primary);
+    --color-brand-secondary: var(--phr-secondary);
+    --color-brand-accent: var(--phr-accent);
+    --color-brand-emerald: var(--phr-emerald);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        font-family: var(--phr-font-sans);
+        background-color: var(--phr-bg);
+        color: var(--phr-text);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--phr-accent);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* Reusable Design System Primitives */
+.phr-container {
+    width: 100%;
+    max-width: var(--phr-container-max);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .phr-container {
+        padding-inline: 2rem;
+    }
+}
+
+.phr-card {
+    background-color: var(--phr-surface);
+    border: 1px solid var(--phr-border);
+    border-radius: var(--phr-radius-lg);
+    box-shadow: var(--phr-shadow-md);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.phr-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--phr-shadow-lg);
+    border-color: color-mix(in srgb, var(--phr-primary) 35%, var(--phr-border));
+}
+
+.phr-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--phr-primary), var(--phr-primary-light));
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    box-shadow: 0 8px 20px rgba(11, 95, 22, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.phr-btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(11, 95, 22, 0.32);
+}
+
+.phr-btn-primary:active {
+    transform: scale(0.98);
+}
+
+.phr-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--phr-secondary), #1d4ed8);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    box-shadow: 0 8px 20px rgba(13, 71, 161, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.phr-btn-secondary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(13, 71, 161, 0.32);
+}
+
+.phr-btn-secondary:active {
+    transform: scale(0.98);
+}
+
+.phr-btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--phr-accent), var(--phr-accent-hover));
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    box-shadow: 0 8px 20px rgba(255, 122, 47, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.phr-btn-accent:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(255, 122, 47, 0.32);
+}
+
+.phr-btn-accent:active {
+    transform: scale(0.98);
+}
+
+/* Reduced-motion-aware scroll reveal and subtle motion utilities */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes phrHeroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.phr-hero-animate {
+    animation: phrHeroFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes phrFloatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.phr-float-slow {
+    animation: phrFloatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .phr-hero-animate,
+    .phr-float-slow {
+        animation: none;
+    }
+}
+
+/* Skip offscreen layout & paint work on long mobile pages */
+.phr-cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+}
